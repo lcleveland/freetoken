@@ -109,16 +109,16 @@ in
 buildPythonPackage (finalAttrs: {
   pname = "freetoken";
 
-  # Upstream main past v0.2.2 (df11 --online-quant, fp8/int8 KV cache, DSv4 fp8/nvfp4 MLA KV).
-  version = "0.2.2-unstable-2026-11-22";
+  # Upstream v0.2.3 (release commit on main).
+  version = "0.2.3-unstable-2026-11-23";
 
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "FlashML-org";
     repo = "FreeToken";
-    rev = "423799102140609c61c0084cf34004ef113bef22";
-    hash = "sha256-HgBNDLpoaWNcyIanccvZ7M99uQjD31J5j7Fx5xB/iJk=";
+    rev = "94938a6a576926d384986fbe8cd7f1a4eb6d687e";
+    hash = "sha256-jcB+pNagKGcC5fQQ47Hd52/Zk1ZtCSiT+XPfGxIdFi8=";
   };
 
   build-system = [
