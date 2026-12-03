@@ -84,19 +84,19 @@ in
   # closure notices the swap.
   nccl = mkNvidiaWheel {
     pname = "nccl";
-    version = "2.32.3";
+    version = "2.32.7";
     subdir = "nvidia/nccl";
-    url = "https://files.pythonhosted.org/packages/5b/29/6b277e63c92d91f9cb4d1a3a554e148983de39d54baa652bb52c798af78e/nvidia_nccl_cu13-2.32.3-py3-none-manylinux_2_27_x86_64.whl";
-    hash = "sha256-FFlyMICsiJ1zom7fo+BDg6eSirMayPDsQ7PqlUiwT/M=";
+    url = "https://files.pythonhosted.org/packages/f7/c1/dcd3a0487af6ba348626baed686f5eced5e3a78dc76d1bd6570cb0462eaa/nvidia_nccl_cu13-2.32.7-py3-none-manylinux_2_27_x86_64.whl";
+    hash = "sha256-rrdM0BjBgl9b1afDQgoojGSAATaLhaw8VWmqTnZY1Mo=";
     description = "NVIDIA Collective Communications Library, from NVIDIA's PyPI wheel";
   };
 
   libnvshmem = mkNvidiaWheel {
     pname = "libnvshmem";
-    version = "3.6.5";
+    version = "3.8.0";
     subdir = "nvidia/nvshmem";
-    url = "https://files.pythonhosted.org/packages/5d/7b/2ab033584a3339552472ac8d79543c503a0e06dd0d082448b06697e7f716/nvidia_nvshmem_cu13-3.6.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl";
-    hash = "sha256-QAGqvHLq0y7MPJrdPGeBvvy3Gty+KG1/WVYELmhmjHA=";
+    url = "https://files.pythonhosted.org/packages/74/5d/674525ba89232e9f7ae71f393ee97a7855e82728099ebda4c377901300e2/nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl";
+    hash = "sha256-gaTR9mZUPm00320v+UDH2hQ1404YaqtvPCtIhhtk7zg=";
     # Every one of these belongs to a multi-node transport or bootstrap plugin
     # -- InfiniBand GPUDirect Async, MPI, OpenSHMEM, UCX, libfabric, PMIx --
     # dlopened only when that transport is selected. FreeToken serves from one
