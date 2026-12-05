@@ -40,12 +40,12 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "freetoken-desktop";
-  version = "0.2.0-beta.27";
+  version = "0.2.0-beta.28";
 
   # Upstream publishes only binaries; the desktop app is not open source.
   src = fetchurl {
     url = "https://github.com/FlashML-org/FreeToken-Web/releases/download/v${finalAttrs.version}/freetoken-desktop-amd64.deb";
-    hash = "sha256-9If09sjViKCs8YUuSw7joDdc5H2BLUwaYmJaSE3zMwY=";
+    hash = "sha256-ISNLsGd5nwNdo28+QnAa9nd5TCU6MAnMa11qKzgeTfE=";
   };
 
   nativeBuildInputs = [
