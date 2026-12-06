@@ -8,6 +8,7 @@
   dpkg,
   makeDesktopItem,
   makeWrapper,
+  python3,
   wrapGAppsHook3,
 
   cairo,
@@ -53,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     copyDesktopItems
     dpkg
     makeWrapper
+    (python3.withPackages (ps: [ ps.brotli ]))
     wrapGAppsHook3
   ];
 
@@ -105,6 +107,13 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
 
     install -Dm755 usr/bin/freetoken-desktop $out/bin/freetoken-desktop
+
+    # Drop the "newer engine build available" banner. It compares the engine's
+    # version with upstream's latest beta wheel, which a Nix-built engine never
+    # matches (no +g<sha> local version, and often a newer commit), and its
+    # "Update engine" button would install a wheel outside the Nix store.
+    python3 ${./patch-asset.py} $out/bin/freetoken-desktop \
+      'W.known&&W.update_available&&' '!1&&'
 
     # Tauri resolves its resource dir relative to the executable, so keep the
     # bundle layout ($out/bin + $out/lib/<product name>) exactly as shipped.
