@@ -31,7 +31,20 @@ final: prev: {
 
         packageOverrides = pyFinal: pyPrev: {
           torch = pyFinal.torch-bin;
-          triton = pyFinal.triton-bin;
+          # Triton 3.9 removed tl.make_block_ptr, which FreeToken's FLA kernels
+          # use ~150 times; upstream pins triton<3.9. Drop once upstream supports 3.9.
+          triton = pyPrev.triton-bin.overridePythonAttrs {
+            version = "3.8.0";
+            src = final.fetchurl {
+              url = "https://files.pythonhosted.org/packages/93/d9/08c75f3459f19ad00425b564058e40efa4bcd79b816064cf27499303ea42/triton-3.8.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
+              sha256 = "387dae4cb0089a7b6ba1a428ae0782b65c4c58f57d94617cb22ca8593d8ccbca";
+            };
+          };
+          # torch-bin 2.15's wheel metadata pins triton==3.9.0.
+          # nixpkgs passes triton-bin to torch-bin explicitly, so re-point it here.
+          torch-bin = (pyPrev.torch-bin.override { triton = pyFinal.triton; }).overridePythonAttrs (old: {
+            pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "triton" ];
+          });
           torchvision = pyFinal.torchvision-bin;
 
           # AOT mode compiles every kernel ahead of time, which is the second

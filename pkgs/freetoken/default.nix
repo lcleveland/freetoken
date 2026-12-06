@@ -191,7 +191,8 @@ buildPythonPackage (finalAttrs: {
 
   # Upstream pins are floor=last-verified / ceiling=next-major rather than known
   # incompatibilities; nixpkgs simply carries different releases.
-  # - triton:         3.7 in nixpkgs vs. the ==3.6.0 pin
+  # - triton:         <3.9 is a real limit (3.9 dropped make_block_ptr); the
+  #                   binary-torch overlay pins 3.8.0, relaxed here for source builds
   # - numpy:          2.5 in nixpkgs vs. the <2.5 ceiling (numba's old bound)
   # - apache-tvm-ffi: same release, but the nixpkgs build derives its own version
   # - transformers:   5.22 in nixpkgs vs. the <5.19 ceiling
