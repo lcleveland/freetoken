@@ -113,15 +113,15 @@ buildPythonPackage (finalAttrs: {
   pname = "freetoken";
 
   # Upstream main after v0.2.3.
-  version = "0.2.4-unstable-2026-12-09";
+  version = "0.2.4-unstable-2026-12-10";
 
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "FlashML-org";
     repo = "FreeToken";
-    rev = "9c3914807e55430353ed27d6b7f84cd108f7ddb6";
-    hash = "sha256-GcvJxJVkDjWhZAooFcu47xHSg533T5aGhBHMjo/9KVg=";
+    rev = "9fa95df944706d0e8babc08b428bd439eea56bb9";
+    hash = "sha256-S4jsNu0rt80vnBV+t3XlbLe3atYoP6JgrVN2xH6uLXs=";
   };
 
   build-system = [
