@@ -18,8 +18,11 @@
 
   # dependencies
   apache-tvm-ffi,
+  cuda-bindings,
+  cuda-pathfinder,
   einops,
   fastapi,
+  filelock,
   flashlib,
   huggingface-hub,
   msgpack,
@@ -110,18 +113,20 @@ buildPythonPackage (finalAttrs: {
   pname = "freetoken";
 
   # Upstream main after v0.2.3.
-  version = "0.2.4-unstable-2026-12-06";
+  version = "0.2.4-unstable-2026-12-09";
 
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "FlashML-org";
     repo = "FreeToken";
-    rev = "0ac4b1165a9dc9fcdaef11c07f45927f283edb44";
-    hash = "sha256-uPq2dHkXsB1efbUjZB18zaH5ySGaruuFiLmq92OnI00=";
+    rev = "9c3914807e55430353ed27d6b7f84cd108f7ddb6";
+    hash = "sha256-GcvJxJVkDjWhZAooFcu47xHSg533T5aGhBHMjo/9KVg=";
   };
 
   build-system = [
+    # setup.py imports tvm_ffi.libinfo to link the JIT kernels' host module.
+    apache-tvm-ffi
     setuptools
     torch
     wheel
@@ -142,15 +147,19 @@ buildPythonPackage (finalAttrs: {
   # One substitution covers both that entry and the runtime one.
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail '"torch>=2.14,<2.15"' '"torch"'
+      --replace-fail '"torch>=2.14,<2.15"' '"torch"' \
+      --replace-fail '"apache-tvm-ffi==0.1.13.post3"' '"apache-tvm-ffi"'
   '';
 
   env.CUDA_HOME = cudaHome;
 
   dependencies = [
     apache-tvm-ffi
+    cuda-bindings
+    cuda-pathfinder
     einops
     fastapi
+    filelock
     flashlib
     huggingface-hub
     msgpack
@@ -187,7 +196,15 @@ buildPythonPackage (finalAttrs: {
   # Hugging Face is the default and the only source this flake's module exposes, so
   # drop the dep instead of permitting the CVE; `--model-source modelscope` then
   # fails with an ImportError rather than silently reaching for a vulnerable loader.
-  pythonRemoveDeps = [ "modelscope" ];
+  #
+  # cuda-toolkit is NVIDIA's pip meta-package for the CUDA headers and cudart.
+  # The JIT kernels only need it so cuda.pathfinder can find the cudart and
+  # CCCL headers; the wrapper's CUDA_HOME (cudaRuntimeHome) already carries
+  # both, and nixpkgs' cuda-bindings has nvrtc's path patched in.
+  pythonRemoveDeps = [
+    "modelscope"
+    "cuda-toolkit"
+  ];
 
   # Upstream pins are floor=last-verified / ceiling=next-major rather than known
   # incompatibilities; nixpkgs simply carries different releases.
