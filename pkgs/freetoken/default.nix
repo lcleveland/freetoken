@@ -120,8 +120,8 @@ buildPythonPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "FlashML-org";
     repo = "FreeToken";
-    rev = "c6c6d25cafcfb707651eeaf9fe5d19f269a79496";
-    hash = "sha256-LTL8oIyl5ocyjRDH6yKRM8r/cblll6lX9fOR83jnf5k=";
+    rev = "74060703679d958bd426499e2527accf44992043";
+    hash = "sha256-6Llnxy1HbLUrcazUS6YzchWsxpO1PIg/kutFg0dpWgU=";
   };
 
   build-system = [
