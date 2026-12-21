@@ -93,10 +93,10 @@ in
 
   libnvshmem = mkNvidiaWheel {
     pname = "libnvshmem";
-    version = "3.8.0";
+    version = "3.9.1";
     subdir = "nvidia/nvshmem";
-    url = "https://files.pythonhosted.org/packages/74/5d/674525ba89232e9f7ae71f393ee97a7855e82728099ebda4c377901300e2/nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl";
-    hash = "sha256-gaTR9mZUPm00320v+UDH2hQ1404YaqtvPCtIhhtk7zg=";
+    url = "https://files.pythonhosted.org/packages/40/b6/9384edb21727a38c1c9055cab07b381858b96eba17f78839d32cd1dd2590/nvidia_nvshmem_cu13-3.9.1-py3-none-manylinux_2_27_x86_64.whl";
+    hash = "sha256-oxGg5dBIK++d1HYoXkb3ngaovyKnqW49qWnVV/FGeq0=";
     # Every one of these belongs to a multi-node transport or bootstrap plugin
     # -- InfiniBand GPUDirect Async, MPI, OpenSHMEM, UCX, libfabric, PMIx --
     # dlopened only when that transport is selected. FreeToken serves from one
