@@ -44,7 +44,11 @@ final: prev: {
           # nixpkgs passes triton-bin to torch-bin explicitly, so re-point it here.
           torch-bin = (pyPrev.torch-bin.override { triton = pyFinal.triton; }).overridePythonAttrs (old: {
             pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "triton" ];
+            # shortcut: the wheels' METADATA carries a local tag (2.15.0+cu132), which
+            # nixpkgs' pythonMetadataCheckPhase rejects; drop once nixpkgs' -bin packages handle it.
+            dontCheckPythonMetadata = true;
           });
+          torchvision-bin = pyPrev.torchvision-bin.overridePythonAttrs { dontCheckPythonMetadata = true; };
           torchvision = pyFinal.torchvision-bin;
 
           # AOT mode compiles every kernel ahead of time, which is the second

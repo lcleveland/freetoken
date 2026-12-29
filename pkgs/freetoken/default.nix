@@ -120,8 +120,8 @@ buildPythonPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "FlashML-org";
     repo = "FreeToken";
-    rev = "74060703679d958bd426499e2527accf44992043";
-    hash = "sha256-6Llnxy1HbLUrcazUS6YzchWsxpO1PIg/kutFg0dpWgU=";
+    rev = "8a56fe0dd260b2462870c9736c0e5cff45cc9120";
+    hash = "sha256-NYrm5G4183xRX3PZ8B3zcHbnuVMUC2zNqEtETBQfRmE=";
   };
 
   build-system = [
@@ -216,8 +216,12 @@ buildPythonPackage (finalAttrs: {
   # - torchvision:    0.28 in nixpkgs vs. the <0.27 ceiling
   # - huggingface-hub: 2.4 in nixpkgs vs. the <2 ceiling; utils/hf.py's imports
   #   (hf_hub_download, snapshot_download, EntryNotFoundError) are unchanged in 2.x
+  # - fastapi:        0.162 in nixpkgs vs. the <0.142 ceiling. The ceiling avoids an OTel
+  #                   bug that needs opentelemetry-api >= 1.46 (fixed in fastapi 0.165.2);
+  #                   safe while nixpkgs' otel-api < 1.46 (1.43 on 2026-12-29)
   pythonRelaxDeps = [
     "apache-tvm-ffi"
+    "fastapi"
     "huggingface_hub"
     "numpy"
     "openai"
